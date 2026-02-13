@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forever My Ram ❤️</title>
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background:linear-gradient(180deg,#ffc1da,#ff8fc0,#ff5c9e);
+            overflow:hidden;
+            color:white;
+            text-align:center;
+        }
+
+        /* Stars */
+        .star{
+            position:fixed;
+            width:3px;height:3px;
+            background:white;
+            border-radius:50%;
+            opacity:0.7;
+            animation:twinkle 2s infinite alternate;
+        }
+        @keyframes twinkle{ from{opacity:0.3;} to{opacity:1;} }
+
+        /* Sections */
+        .section{
+            display:none;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            width:100%;
+            height:100vh;
+            padding:25px;
+        }
+
+        h1, h2{
+            margin-bottom:15px;
+            text-shadow:0 0 20px rgba(255,255,255,0.8);
+        }
+
+        p{ max-width:400px; line-height:1.6; font-size:18px; }
+
+        button{
+            padding:12px 26px;
+            border:none;
+            border-radius:30px;
+            background:white;
+            color:#ff4f8b;
+            font-weight:bold;
+            margin-top:20px;
+            font-size:16px;
+            cursor:pointer;
+            box-shadow:0 0 18px rgba(255,255,255,0.9);
+            transition:0.3s;
+        }
+        button:hover{ transform:scale(1.05); }
+
+        /* Game Elements */
+        .heart{ position:fixed; font-size:32px; animation:fall linear forwards; cursor:pointer; z-index: 10; }
+        .petal{ position:fixed; font-size:22px; animation:fall linear forwards; opacity:0.85; }
+        @keyframes fall{ to{transform:translateY(110vh); opacity:0;} }
+
+        /* Popups */
+        #popup{
+            position:fixed;
+            top:50%; left:50%;
+            transform:translate(-50%,-50%);
+            background:white;
+            color:#ff4f8b;
+            padding:25px;
+            border-radius:20px;
+            box-shadow:0 0 25px rgba(0,0,0,0.3);
+            display:none;
+            flex-direction:column;
+            align-items:center;
+            z-index:1000;
+        }
+
+        #finalNames{
+            font-size:44px;
+            font-weight:bold;
+            text-shadow:0 0 25px white,0 0 50px pink,0 0 70px #ff4f8b;
+            animation:glowPulse 2s infinite alternate;
+        }
+        @keyframes glowPulse{ from{transform:scale(1);} to{transform:scale(1.05);} }
+    </style>
+</head>
+
+<body>
+
+    <div id="intro" class="section" style="display:flex;">
+        <h1>Let's Start Surprise 💗</h1>
+        <button onclick="startGame()">Start</button>
+    </div>
+
+    <div id="game" class="section">
+        <h2>Catch 5 Hearts 💕</h2>
+        <p id="score">0 / 5</p>
+    </div>
+
+    <div id="countdownSec" class="section">
+        <h2>Countdown to March 6 💍</h2>
+        <p id="countdown"></p>
+        <button onclick="show('ram')">Continue</button>
+    </div>
+
+    <div id="ram" class="section">
+        <h2>Will you be Ram for your Sita? 🌸</h2>
+        <button onclick="ramQ()">YES</button>
+    </div>
+
+    <div id="val" class="section">
+        <h2>Will you be my Valentine? 💘</h2>
+        <button onclick="valQ()">YES</button>
+    </div>
+
+    <div id="forever" class="section">
+        <h1>From March 6,<br>You are my Ram forever ❤️</h1>
+        <button onclick="startLetter()">Read Our Story</button>
+    </div>
+
+    <div id="letter" class="section">
+        <h2>Our Love Story 💞</h2>
+        <p id="loveText" style="min-height: 100px;"></p>
+        <button onclick="secret()">Open Secret Letter</button>
+    </div>
+
+    <div id="secretSec" class="section">
+        <h2>Secret Sita Message 🌺</h2>
+        <p id="secretText" style="min-height: 80px;"></p>
+        <button onclick="finale()">Final Surprise</button>
+    </div>
+
+    <div id="ending" class="section">
+        <h1 id="finalNames">
+            Happy Valentine’s Day ❤️
+            <span style="font-size: 26px; display: block;">Forever My Ram</span>
+        </h1>
+    </div>
+
+    <div id="popup">
+        <p id="popupText"></p>
+        <button onclick="closePopup()">OK</button>
+    </div>
+
+    <script>
+        // Star Generation
+        for(let i=0; i<70; i++){
+            let s = document.createElement("div");
+            s.className = "star";
+            s.style.top = Math.random()*100 + "vh";
+            s.style.left = Math.random()*100 + "vw";
+            document.body.appendChild(s);
+        }
+
+        let score = 0;
+        let currentStep = "";
+
+        function show(id){
+            document.querySelectorAll(".section").forEach(s => s.style.display = "none");
+            document.getElementById(id).style.display = "flex";
+        }
+
+        function startGame(){
+            show("game");
+            let interval = setInterval(() => {
+                let h = document.createElement("div");
+                h.className = "heart";
+                h.innerHTML = "💖";
+                h.style.left = Math.random()*90 + "vw";
+                h.style.top = "-5vh";
+                h.style.animationDuration = (3+Math.random()*2) + "s";
+                h.onclick = () => {
+                    score++;
+                    document.getElementById("score").innerText = score + " / 5";
+                    h.remove();
+                    if(score >= 5){
+                        clearInterval(interval);
+                        setTimeout(startCountdown, 500);
+                    }
+                };
+                document.body.appendChild(h);
+                setTimeout(() => h.remove(), 5000);
+            }, 600);
+        }
+
+        function startCountdown(){
+            show("countdownSec");
+            let target = new Date("March 6, 2026 00:00:00").getTime();
+            setInterval(() => {
+                let dist = target - new Date().getTime();
+                let days = Math.floor(dist / (1000*60*60*24));
+                document.getElementById("countdown").innerText = days + " days to forever ❤️";
+            }, 1000);
+        }
+
+        function ramQ(){
+            currentStep = "ram";
+            document.getElementById("popupText").innerText = "You don’t have any option 😌";
+            document.getElementById("popup").style.display = "flex";
+        }
+
+        function valQ(){
+            currentStep = "val";
+            document.getElementById("popupText").innerText = "Don’t dare to say No 😏";
+            document.getElementById("popup").style.display = "flex";
+        }
+
+        function closePopup(){
+            document.getElementById("popup").style.display = "none";
+            currentStep === "ram" ? show("val") : show("forever");
+        }
+
+        function typeWriter(text, element){
+            element.innerHTML = "";
+            let i = 0;
+            function typing(){
+                if(i < text.length){
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typing, 40);
+                }
+            }
+            typing();
+        }
+
+        function startLetter(){
+            show("letter");
+            let text = "When an introvert met an extrovert, life found balance between calm, peace and chaos. Your silence and my words fit perfectly. Our love story is written by destiny, and God made this happen for both of us..no matter what comes in life dont stop loving me.";
+            typeWriter(text, document.getElementById("loveText"));
+            setInterval(() => {
+                let p = document.createElement("div");
+                p.className = "petal";
+                p.innerHTML = "🌹";
+                p.style.left = Math.random()*100 + "vw";
+                p.style.top = "-5vh";
+                p.style.animationDuration = (4+Math.random()*3) + "s";
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 7000);
+            }, 800);
+        }
+
+        function secret(){
+            show("secretSec");
+            let text = "My dear anil, in a world of Ravanas, i found my ram and will be your Forever Sita. And yes… I love you ❤️ ....congratulations you have been sucessfully signed a 7 lifes agreement with me...";
+            typeWriter(text, document.getElementById("secretText"));
+        }
+
+        function finale(){
+            show("ending");
+            setInterval(() => {
+                let f = document.createElement("div");
+                f.style.position = "fixed";
+                f.style.width = "6px"; f.style.height = "6px";
+                f.style.background = "white"; f.style.borderRadius = "50%";
+                f.style.top = Math.random()*100 + "vh";
+                f.style.left = Math.random()*100 + "vw";
+                f.style.boxShadow = "0 0 15px white";
+                document.body.appendChild(f);
+                setTimeout(() => f.remove(), 1000);
+            }, 100);
+        }
+    </script>
+</body>
+</html>
